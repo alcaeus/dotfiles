@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Install homebrew
 echo "Install homebrew and dependencies"
