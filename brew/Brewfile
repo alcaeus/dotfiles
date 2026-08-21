@@ -14,6 +14,7 @@ brew 'wget'
 brew 'cloc'
 
 # General casks
+cask 'kitty'
 cask 'elgato-camera-hub'
 cask 'elgato-control-center'
 cask 'elgato-stream-deck'
