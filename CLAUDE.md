@@ -13,7 +13,6 @@ A macOS-focused personal dotfiles repository. All files under `home/` mirror the
 ./setup-dotfiles.sh    # Sync home/ to ~/ via rsync (prompts for confirmation unless --force)
 ./setup-brew.sh        # Install Homebrew and all packages from brew/Brewfile
 ./setup-php.sh         # Install PHP versions and PECL extensions
-./setup-mongodb.sh     # Sync mongo-orchestration/ and create ~/.local/bin/mo symlink
 ```
 
 There are no build, lint, or test commands — this is a configuration-only repository.
@@ -29,7 +28,6 @@ There are no build, lint, or test commands — this is a configuration-only repo
 ### Git configuration layering
 `.gitconfig` includes conditional configs:
 - `~/.gitconfig.private` — always included (author identity, not tracked here)
-- `~/.gitconfig.mongodb` — included for paths under `~/Code/10gen`, `~/Code/mongodb`, `~/Code/mongodb-labs`
 - `~/.gitconfig.local` — optional machine-local overrides
 
 `core.hooksPath = ~/.githooks` points to `home/.githooks/`. The `post-checkout` hook sources all scripts in `post-checkout.d/` for modular extensibility.
@@ -40,6 +38,3 @@ There are no build, lint, or test commands — this is a configuration-only repo
 ### Homebrew package lists
 - `brew/Brewfile` — general tools and macOS apps
 - `brew/Brewfile-php` — multiple PHP versions via `shivammathur/php` tap
-
-### MongoDB orchestration
-`mongo-orchestration/` holds JSON configs for different MongoDB topologies (replica sets, standalone, various auth/SSL scenarios). These are synced to `~/.local/mongo-orchestration` and used via the `mo` CLI.
