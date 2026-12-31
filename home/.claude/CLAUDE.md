@@ -11,14 +11,19 @@
 
 ## GitHub identity
 
-In repositories owned by `alcaeus`, act on GitHub as `alcaeus-familiar[bot]`,
-never as me.
-
-- Prefix every `gh` command and every `git commit`, `push`, `rebase`, `merge`,
-  `cherry-pick` and `revert` with `as-familiar`, e.g.
-  `as-familiar gh pr create --fill`.
-- Don't use GitHub MCP tools or other credentials for writes.
-- Never approve or merge a pull request. I do that.
+- Make every commit as `alcaeus-familiar[bot]`, in any repository: prefix
+  `git commit`, `rebase`, `merge`, `cherry-pick` and `revert` with `as-familiar`.
+- In my own repositories (owned by `alcaeus`, not forks of others' projects),
+  also run `git push` and every `gh` command through `as-familiar`, e.g.
+  `as-familiar gh pr create --fill`, and don't use GitHub MCP tools or other
+  credentials for writes.
+- Everywhere else, push and run `gh` as me, so that I'm the PR author.
+- After opening a pull request, enable auto-merge (`gh pr merge --auto`), but
+  only if the base branch requires an approving review. Without that
+  requirement, the PR could merge before I've seen it. If auto-merge can't be
+  enabled, say so and carry on.
+- Never approve or merge a pull request yourself. I do that. Enabling
+  auto-merge as described above is the only exception.
 - If `as-familiar` fails, stop and tell me. Don't fall back to my credentials.
 - Never read, print or copy the app's private key or tokens.
 
