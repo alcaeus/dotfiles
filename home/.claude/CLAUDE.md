@@ -9,6 +9,19 @@
 - Never `git worktree remove` — leave cleanup to the human
 - Never modify files outside the current worktree root
 
+## GitHub identity
+
+In repositories owned by `alcaeus`, act on GitHub as `alcaeus-familiar[bot]`,
+never as me.
+
+- Prefix every `gh` command and every `git commit`, `push`, `rebase`, `merge`,
+  `cherry-pick` and `revert` with `as-familiar`, e.g.
+  `as-familiar gh pr create --fill`.
+- Don't use GitHub MCP tools or other credentials for writes.
+- Never approve or merge a pull request. I do that.
+- If `as-familiar` fails, stop and tell me. Don't fall back to my credentials.
+- Never read, print or copy the app's private key or tokens.
+
 ## Definition of Done
 - All acceptance criteria from the ticket are met
 - Tests written and passing
