@@ -10,8 +10,19 @@ if type brew &>/dev/null; then
   FPATH="$(brew --prefix)/share/zsh/site-functions:$(brew --prefix)/share/zsh-completions:${FPATH}"
 
   autoload -Uz compinit
-  compinit
+  compinit -u
   setopt always_to_end
 fi
 
 ulimit -n 10000
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# >>> claude-multiprofile >>>
+# Managed by claude-multiprofile. Edits inside this block may be overwritten.
+# Run `claude-multiprofile list` to see what's configured.
+# updated 2026-11-20T09:05:31.899Z
+
+alias claude-laravel='CLAUDE_CONFIG_DIR="/Users/alcaeus/.claude-laravel" claude'
+
+# <<< claude-multiprofile <<<

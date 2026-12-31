@@ -185,10 +185,12 @@
 [include]
     path = ".gitconfig.private"
 
-# MongoDB related repositories use a different author config
-[includeIf "gitdir:~/Code/10gen/"]
-    path = ".gitconfig.mongodb"
-[includeIf "gitdir:~/Code/mongodb/"]
-    path = ".gitconfig.mongodb"
-[includeIf "gitdir:~/Code/mongodb-labs/"]
-    path = ".gitconfig.mongodb"
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[http]
+	lowSpeedLimit = 0
+	lowSpeedTime = 999999

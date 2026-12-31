@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Install homebrew
 echo "Install homebrew and dependencies"
@@ -7,11 +7,5 @@ echo "Install homebrew and dependencies"
 echo "Setup bootstrap settings"
 ./setup-dotfiles.sh
 
-echo "Install app store programs"
-./setup-apps.sh
-
 echo "Configure PHP"
 ./setup-php.sh
-
-echo "Install MongoDB tooling. This might ask for sudo access."
-./setup-mongodb.sh

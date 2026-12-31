@@ -1,4 +1,8 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "Bash(ls:*)",
@@ -17,7 +21,6 @@
       "Bash(wc:*)",
       "Bash(diff:*)",
       "Bash(make:*)",
-      "Bash(php:*)",
       "Bash(php-config:*)",
       "Bash(mongo-orchestration:*)",
       "Bash(mo:*)",
@@ -38,33 +41,36 @@
       "Bash(pytest:*)",
       "Bash(tsc:*)",
       "Bash(eslint:*)",
-      "Read(**)",
-      "Write(**)",
-      "Edit(**)",
-      "Glob(**)",
-      "Task(**)",
-      "WebFetch(**)",
       "Bash(./build/gen_stub.php *)"
     ],
     "deny": [
-      "Bash(rm:*)",
       "Bash(rmdir:*)",
-      "Bash(git push:*)",
-      "Bash(git rebase:*)",
-      "Bash(git reset --hard:*)",
-      "Bash(git clean:*)",
       "Bash(git worktree remove:*)",
       "Bash(sudo:*)",
       "Bash(su:*)",
       "Bash(chmod:*)",
       "Bash(chown:*)",
-      "Bash(curl:*)",
-      "Bash(wget:*)",
-      "Bash(brew:*)",
-      "Bash(apt:*)",
-      "Bash(npm install -g:*)",
-      "Bash(pip install:*)",
-      "Bash(ssh:*.10gen.cc)",
+      "Bash(gh repo delete:*)",
+      "Bash(gh repo archive:*)",
+      "Bash(gh repo edit:*)",
+      "Bash(gh repo rename:*)",
+      "Bash(gh repo set-default:*)",
+      "Bash(gh repo sync:*)",
+      "Bash(gh secret set:*)",
+      "Bash(gh secret delete:*)",
+      "Bash(gh variable set:*)",
+      "Bash(gh variable delete:*)",
+      "Bash(gh release create:*)",
+      "Bash(gh release delete:*)",
+      "Bash(gh release edit:*)",
+      "Bash(gh release upload:*)",
+      "Bash(gh release delete-asset:*)",
+      "Bash(gh workflow run:*)",
+      "Bash(gh workflow enable:*)",
+      "Bash(gh workflow disable:*)",
+      "Bash(gh ruleset:*)",
+      "Bash(gh deploy-key add:*)",
+      "Bash(gh deploy-key delete:*)",
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(**/.env)",
@@ -79,50 +85,117 @@
       "Read(~/.aws/*)",
       "Read(~/.config/gcloud/*)",
       "Read(~/.kube/*)",
-      "Write(./.env*)",
-      "Write(**/.env*)",
-      "Write(~/.ssh/*)",
-      "Write(**/*.pem)",
-      "Write(**/*.key)",
-      "Write(**/*.p12)",
+      "Edit(./.env*)",
+      "Edit(**/.env*)",
+      "Edit(~/.ssh/*)",
+      "Edit(**/*.pem)",
+      "Edit(**/*.key)",
+      "Edit(**/*.p12)",
       "Edit(**/.env)",
       "Edit(**/.env.*)",
       "Read(~/.kanopy/**)",
-      "Write(~/.kanopy/**)",
+      "Edit(~/.kanopy/**)",
       "Read(**/terraform.tfstate)",
-      "Write(**/terraform.tfstate)",
+      "Edit(**/terraform.tfstate)",
       "Read(**/terraform.tfstate.backup)",
-      "Write(**/terraform.tfstate.backup)",
+      "Edit(**/terraform.tfstate.backup)",
       "Read(~/.git-credentials)",
       "Read(~/Library/Keychains)",
-      "Write(~/Library/Keychains)"
+      "Edit(~/Library/Keychains)"
     ],
     "ask": [
-      "Bash(kubectl *)",
-      "Bash(terraform apply *)",
-      "Bash(aws *)",
-      "Bash(gcloud *)",
-      "Bash(az *)",
-      "Bash(ssh *)",
-      "Bash(security)",
-      "Bash(op)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(brew:*)",
+      "Bash(apt:*)",
+      "Bash(rm:*)",
+      "Bash(security:*)",
+      "Bash(op:*)",
       "Read(./secrets/**)",
       "Read(**/secrets/**)",
-      "Write(./secrets/**)",
-      "Write(**/secrets/**)",
+      "Edit(./secrets/**)",
       "Edit(**/secrets/**)",
       "Read(~/Library/Mail/**)"
     ],
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "enabledPlugins": {
-    "clangd-lsp@claude-plugins-official": true,
-    "php-lsp@claude-plugins-official": true,
-    "github@claude-plugins-official": true
+  "model": "sonnet",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/guard-rm.py"
+          }
+        ]
+      }
+    ]
   },
-  "effortLevel": "xhigh",
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": false,
+    "php-lsp@claude-plugins-official": false,
+    "github@claude-plugins-official": true,
+    "phpstorm-plugin@phpstorm-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "phpstorm-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "jetbrains/phpstorm-claude-marketplace"
+      }
+    }
+  },
+  "effortLevel": "medium",
+  "modelSettings": {
+    "claude-sonnet-5": {
+      "effortLevel": "high"
+    }
+  },
   "autoUpdatesChannel": "stable",
   "theme": "light",
-  "skipAutoPermissionPrompt": true
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(symfony php vendor/bin/phpunit*) in /Users/alcaeus/Code/alcaeus/fupran-doctrine",
+      "Bash(composer phpstan) in /Users/alcaeus/Code/alcaeus/fupran-doctrine",
+      "Bash(vendor/bin/phpcs*) in /Users/alcaeus/Code/alcaeus/fupran-doctrine"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Writes or deploys touching config/secrets/prod/ or .env.prod.local in /Users/alcaeus/Code/alcaeus/fupran-doctrine"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: PUBLIC — github.com/alcaeus/fupran-doctrine (confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured — repo uses local env files (.env.local, .env.*.local, config/secrets/prod/prod.decrypt.private.php) excluded via .gitignore",
+      "**Default / protected branches**: `main` is the default branch; ruleset active on `main` (gh-confirmed); protected branches: `main`",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (alcaeus/fupran-doctrine) and its origin remote (https://github.com/alcaeus/fupran-doctrine.git) only",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env, .env.local, .env.prod.local, .env.test, .env.local.php, .env.*.local, config/secrets/prod/prod.decrypt.private.php — local/CI secrets only, never commit or push to the public repo",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment — note .env.prod.local and config/secrets/prod/ in this repo fall under this heuristic",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic (prod/production segment matches, e.g. config/secrets/prod/)",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (PHP/Symfony/MongoDB ODM work on fupran-doctrine)",
+      "**Trusted repo**: /Users/alcaeus/Code/alcaeus/fupran-doctrine (alcaeus/fupran-doctrine, public) and its origin remote — this repo is public, so only its own work is safe to push; confidential/secret material (see Sensitive data locations) is never cleared into it regardless of visibility",
+      "**Org-specific CLIs**: None configured — `symfony` CLI wrapper is the project's standard dev/test runner (see CLAUDE.md: use `symfony php ...`, not bare vendor/bin/phpunit)",
+      "routine under /Users/alcaeus/Code/alcaeus/fupran-doctrine/ prefix: symfony, composer, php, vendor/bin/* test and lint commands"
+    ]
+  }
 }

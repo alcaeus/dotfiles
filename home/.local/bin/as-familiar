@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+GH_TOKEN=$(gh token generate --app-id 6478475 --installation-id 199742177 \
+  --key ~/.config/familiar/key.pem | jq -er .token)
+export GH_TOKEN
+
+export GIT_AUTHOR_NAME='alcaeus-familiar[bot]'
+export GIT_AUTHOR_EMAIL='375905336+alcaeus-familiar[bot]@users.noreply.github.com'
+export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
+# Push over HTTPS with the app token. The rules for alcaeus/ are longer than the
+# SSH rewrites in ~/.gitconfig, so they win. SSH is disabled so that a missed
+# URL fails instead of using a personal key.
+export GIT_SSH_COMMAND=false
+export GIT_CONFIG_COUNT=9
+export GIT_CONFIG_KEY_0=credential.helper GIT_CONFIG_VALUE_0=
+export GIT_CONFIG_KEY_1=credential.helper GIT_CONFIG_VALUE_1='!gh auth git-credential'
+export GIT_CONFIG_KEY_2=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_2=git@github.com:
+export GIT_CONFIG_KEY_3=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_3=ssh://git@github.com/
+export GIT_CONFIG_KEY_4=commit.gpgsign GIT_CONFIG_VALUE_4=false
+export GIT_CONFIG_KEY_5=url.https://github.com/alcaeus/.insteadOf GIT_CONFIG_VALUE_5=https://github.com/alcaeus/
+export GIT_CONFIG_KEY_6=url.https://github.com/alcaeus/.insteadOf GIT_CONFIG_VALUE_6=git@github.com:alcaeus/
+export GIT_CONFIG_KEY_7=url.https://github.com/alcaeus/.insteadOf GIT_CONFIG_VALUE_7=ssh://git@github.com/alcaeus/
+export GIT_CONFIG_KEY_8=url.https://github.com/alcaeus/.insteadOf GIT_CONFIG_VALUE_8=github:alcaeus/
+
+exec "$@"
