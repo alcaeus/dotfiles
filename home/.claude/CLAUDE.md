@@ -3,21 +3,16 @@
 ## Hard Stop Conditions (always escalate to human)
 - About to execute destructive irreversible actions (dropping DB columns, deleting untracked files, force-pushing)
 - Ticket acceptance criteria are contradictory or cannot be resolved from the codebase
-- Reviewer loop has failed 3 consecutive rounds
 - Any MCP or tool call fails unrecoverably
 
 ## Forbidden Actions
-- Never push to main/master or to an "upstream" origin
 - Never `git worktree remove` — leave cleanup to the human
 - Never modify files outside the current worktree root
-- Never commit `.feature-builder/` contents
 
 ## Definition of Done
 - All acceptance criteria from the ticket are met
 - Tests written and passing
 - Linter and type checker passing (use whatever is configured in the project)
-- Reviewer has issued a PASS verdict
-- `pr-description.md` written
 
 ## Commit Style
 - Logical, atomic commits per plan step
@@ -71,6 +66,3 @@
 - Leave inline comments in PRs to narrate non-obvious decisions, especially around memory management and side effects
 - Proactively explain surprising test changes in PR descriptions
 - Explicitly document deliberate omissions ("refrained from X to keep scope bounded")
-
-## Escalation Output
-Write to `.feature-builder/escalation.md` and exit. Do not wait for input.
